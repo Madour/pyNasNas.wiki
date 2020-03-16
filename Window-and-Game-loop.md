@@ -6,7 +6,7 @@ ge.GameEngine.\_\_init\_\_ takes a bunch of arguments :
  - w_height (_int_) : window height
  - v_width (_int_) : game camera width
  - v_height (_int_) : game camera height
- - fps (_int_) : desired fps (you'll never have exactly the given value)
+ - fps (_int_) : desired fps (you'll never obtain exactly this value)
 
 Let's go back to `game.py`, and add some parameters to the window : 
 ```python
@@ -66,7 +66,7 @@ You can find a full list of events in SFML documentation.
 
 The `update()` method is called every frame. In this method, you write most of your game logic (moving sprites, playing a sound, doing a transformation ...).
 
-For now, we don't have any sprites, but we can still use it, add the following code to your `Game `class :
+For now, we don't have any sprites, but we can still use it, add the following code to your `Game` class :
 ```python
     def update(self):
         # never forget to call parent's update() !!
@@ -78,7 +78,7 @@ For now, we don't have any sprites, but we can still use it, add the following c
 
 ### Render
 
-The `render()` method is called every frame, immediately after `update()`. It automatically draws your game scenes to the window.
+The `render()` method is called every frame, immediately after `update()`. It automatically draws your game scenes on the window.
 
 __You are not supposed to overwrite or overload it !__
 
