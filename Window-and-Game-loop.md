@@ -47,7 +47,8 @@ import src.sfmlGameEngine as ge
 class Game(ge.GameEngine):
     def __init__(self):
 	super().__init__(title="My SFML Project", w_width=1200, w_height=675, fps=100)
-        # you can change sfml RenderWindow properties (see SFML documentation) by accessing self.window 
+        # you can change sfml RenderWindow properties (see SFML documentation)
+        # by accessing self.window 
         self.window.key_repeat_enabled = False
         self.window.vertical_synchronization = True
 
