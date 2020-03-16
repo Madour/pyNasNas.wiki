@@ -43,4 +43,5 @@ It is simple isn't it ?
 
 `run()` method is actually defined in `ge.GameEngine`. All what it does is starting the game loop.
 
-Next : [[Window and Game loop | Window_GameLoop]]
+
+<- [[Installation]] | [[Window and Game loop]] ->
