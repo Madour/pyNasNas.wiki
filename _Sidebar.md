@@ -1,7 +1,7 @@
 [[Home]]
 
 ***
-[[Get Started]]
-* [[Basic window]]
-* [[The Resource Manager]]
-* [[Using Layers]]
+[[Get Started|Get_Started]]
+* [[Window and Game loop|Window_GameLoop]]
+* [[Resource Loader and Manager|Res]]
+* [[Scenes and Layers|Scenes_Layers]]
