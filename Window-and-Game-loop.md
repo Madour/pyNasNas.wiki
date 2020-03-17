@@ -80,6 +80,6 @@ For now, we don't have any sprites, but we can still use it, add the following c
 
 The `render()` method is called every frame, immediately after `update()`. It automatically draws your game scenes on the window.
 
-__You are not supposed to overwrite or overload it !__
+__You are not supposed to override or overload it !__
 
 <- [[Get Started]] | [[Resource Loader and Manager]] ->
