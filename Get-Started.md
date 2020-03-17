@@ -25,9 +25,9 @@ In `game.py`, we will start by creating our Game class that inherits from `ge.Ga
 import src.sfmlGameEngine as ge
 
 class Game(ge.GameEngine):
-    def __init__():
+    def __init__(self):
         # don't forget to call parent's __init__
-        super().__init__
+        super().__init__()
 ```
 
 Now, in `main.py` we need to create an instance of Game and call its `run()` method.
@@ -43,5 +43,7 @@ It is simple isn't it ?
 
 `run()` method is actually defined in `ge.GameEngine`. All what it does is starting the game loop.
 
-
+ <br>
+ 
+ ***
 <- [[Installation]] | [[Window and Game loop]] ->

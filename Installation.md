@@ -49,4 +49,7 @@ Then you can, import the engine with:
 import src.sfmlGameEngine as ge
 ```
 
+ <br>
+ 
+ ***
 <- [[Home]] | [[Get Started]]->

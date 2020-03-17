@@ -43,10 +43,11 @@ In your project's `game.py`, let's add this method:
 ```python
 # src/game.py
 import src.sfmlGameEngine as ge
+from sfml import sf
 
 class Game(ge.GameEngine):
     def __init__(self):
-	super().__init__(title="My SFML Project", w_width=1200, w_height=675, fps=100)
+        super().__init__(title="My SFML Project", w_width=1200, w_height=675, fps=100)
         # you can change sfml RenderWindow properties (see SFML documentation)
         # by accessing self.window 
         self.window.key_repeat_enabled = False
@@ -82,4 +83,7 @@ The `render()` method is called every frame, immediately after `update()`. It au
 
 __You are not supposed to override or overload it !__
 
+ <br>
+ 
+ ***
 <- [[Get Started]] | [[Resource Loader and Manager]] ->

@@ -1,4 +1,4 @@
 Welcome to the pySFMLGameEngine wiki.
 
- - [[Installation]]
- - [[Get Started]]
+ 1. [[Installation]]
+ 2. [[Get Started]]
