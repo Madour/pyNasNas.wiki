@@ -62,4 +62,4 @@ To use the resource manager efficiently, there are some naming rules to follow f
  <br>
  
  ***
-<- [[Window and Game loop]] | [[Scenes and Layers]] ->
+<- [[Window and Game loop]] | [[Scenes, Layers and Camera]] ->
