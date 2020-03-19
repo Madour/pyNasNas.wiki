@@ -5,7 +5,7 @@ Scene, Layers and Camera system is used to display things on the window.
 It is relatively simple, a __Scene__ can have multiple __Layers__, a __Layer__ can contain
 multiple __Drawables__ (or Entities).
 
-In reverse : __Drawables__ (ot Entities) are drawn on a __Layer__ and __Layers__ are drawn 
+In reverse : __Drawables__ (or Entities) are drawn on a __Layer__ and __Layers__ are drawn 
 on the __Scene__.
 
 To be able to see the scene, you need to tell the __Camera__ to look at that Scene.
@@ -20,7 +20,7 @@ closer (top red Layer) or farther (back yellow and blue Layer) to you.
 ### Scene
 
 First of all, you need to create a Scene. By default, a Scene of size `w_width x w_height` is
-create. You'll probably need to create a bigger Scene if you want to make a scrolling level
+created. You'll probably need to create a bigger Scene if you want to make a scrolling level
 for example.
 
 Scene should be created in the `__init__` of Game :
@@ -33,12 +33,12 @@ class Game(ge.GameEngine):
         # let's create a scene 2 times wider than the window
         self.myscene = self.create_scene(1600, 450)
 ```
-That's it, you created a Scene. If you run the game, you will not see anything because we did'nt
+That's it, you created a Scene. If you run the game, you will not see anything because we didn't
 add a Layer yet.
 
 _Notes :_ 
 1. _Scene background color is Transparent_
-2. _You can create multiple scenes (for example : one scene = one level)_
+2. _You can create multiple scenes (for example : one scene for each level)_
 
 ### Layers
 
@@ -68,13 +68,13 @@ class Game(ge.GameEngine):
         # adding the layer to the scene
         self.myscene.add_layer(self.bg_layer, order=0)
 ```
-If you run the game, you'll not see anything, because we didn't tell the camera to look
+If you run the game, you will not see anything, because we didn't tell the camera to look
 at the scene we created yet !
 
 _Notes :_
 1. _You can add multiple drawables at the same time : `self.bg_layer.add(drawable1, drawable2, ...)`_
 2. _You can even add drawables directly in the constructor : `self.layer = ge.Layer("name", drawable1, drawable2, ...)`.
-This allow to create and add a layer to the scene in one line : `self.scene.add(ge.Layer("name", drawable1, ...), 0)`_
+This allow to create and add a layer to the scene in one line : `self.scene.add_layer(ge.Layer("name", drawable1, ...), 0)`_
 3. _Layers are very useful when well organized, keep in mind the order of your layers_
 
 ### Camera
@@ -161,4 +161,4 @@ the framework if you want, you'll learn a lot about the system.
  <br>
  
  ***
-<- [[Scenes, Layers and Camera]] | [[Tiled Maps]] ->
+<- [[Resource Loader and Manager]] | [[Entities, Sprites and Animations]] ->
