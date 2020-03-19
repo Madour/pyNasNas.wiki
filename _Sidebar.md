@@ -5,4 +5,4 @@
 * [[Window and Game loop]]
 * [[Resource Loader and Manager]]
 * [[Scenes, Layers and Camera]]
-* [[Entities, Sprites and Animation]]
+* [[Entities, Sprites and Animations]]

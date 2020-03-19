@@ -48,8 +48,8 @@ An animations is described by :
 ## Let's code
 
 For this example, I will use a free sprite : https://rvros.itch.io/animated-pixel-hero.<br>
-Let's focus on idle and run animations:
-[[img/adventurer.png]]
+Let's focus on idle and run animations:<br>
+[[img/adventurer.png]]<br>
 Download the sprite sheet and save it as 'adventurer.png' in the assets folder
 
 First, let's describe the sprite:
@@ -66,8 +66,8 @@ adventurer_spr = ge.Sprite(
 _Note: every Sprite __must__ have a "idle" animation, it is the default state when the entity
 is created_
 
-Now, you need to describe the two animations.
-[[img/adventurer_frames.png]]
+Now, you need to describe the two animations.<br>
+[[img/adventurer_frames.png]]<br>
 
 Black rectangles are idle animation keyframes, and blue ones are for run animation.
 The red dots are the origin of each frame.<br>
