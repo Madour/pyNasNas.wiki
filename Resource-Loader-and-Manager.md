@@ -17,7 +17,8 @@ print a representation of your asset folder and sub-folders with all the resourc
 For example :  
 [[img/res_tree.png]]
 
-If you want to have a custom name for your resource folder, you can change the value of `ge.RES_DIR`.
+~~If you want to have a custom name for your resource folder, you can change the value of `ge.RES_DIR`.~~
+(not supported yet)<br>
 The loader will look into the folder specified by this constant. By default `ge.RES_DIR = "assets"`.
 
 
