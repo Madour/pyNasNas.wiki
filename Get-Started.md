@@ -19,12 +19,12 @@ In this Get Started, 'ge' will refer to the pySFMLGameEngine.
 ***
 
 Now, let's go ahead and write some code.
-In `game.py`, we will start by creating our Game class that inherits from `ge.GameEngine` which is the main class of the framework.
+In `game.py`, we will start by creating our Game class that inherits from `ge.App` which is the main class of the framework.
 ```python
 # src/game.py
 import src.sfmlGameEngine as ge
 
-class Game(ge.GameEngine):
+class Game(ge.App):
     def __init__(self):
         # don't forget to call parent's __init__
         super().__init__()
@@ -41,7 +41,7 @@ mygame.run()
 That's it ! Run `main.py`, you should see a black 960x540 pixels window running at 60 fps.
 It is simple isn't it ?
 
-`run()` method is actually defined in `ge.GameEngine`. All what it does is starting the game loop.
+`run()` method is actually defined in `ge.App`. All what it does is starting the game loop.
 
  <br>
  

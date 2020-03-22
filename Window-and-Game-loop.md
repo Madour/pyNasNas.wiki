@@ -1,6 +1,6 @@
 ## Window parameters
 
-ge.GameEngine.\_\_init\_\_ takes a bunch of arguments :
+ge.App.\_\_init\_\_ takes a bunch of arguments :
  - title (_str_) : title of your window
  - w_width (_int_) : window width
  - w_height (_int_) : window height
@@ -13,7 +13,7 @@ Let's go back to `game.py`, and add some parameters to the window :
 # src/game.py
 import src.sfmlGameEngine as ge
 
-class Game(ge.GameEngine):
+class Game(ge.App):
     def __init__(self):
         super().__init__(title="My SFML Project", w_width=1200, w_height=675, fps=100)
         # you can change sfml RenderWindow properties (see SFML documentation)
@@ -45,7 +45,7 @@ In your project's `game.py`, let's add this method:
 import src.sfmlGameEngine as ge
 from sfml import sf
 
-class Game(ge.GameEngine):
+class Game(ge.App):
     def __init__(self):
         super().__init__(title="My SFML Project", w_width=1200, w_height=675, fps=100)
         # you can change sfml RenderWindow properties (see SFML documentation)

@@ -27,7 +27,7 @@ Scene should be created in the `__init__` of Game :
 ```python
 import src.sfmlGameEngine as ge
 
-class Game(ge.GameEngine):
+class Game(ge.App):
     def __init__(self):
         super().__init__(title="My SFML Project", w_width=800, w_height=450, fps=60)
         # let's create a scene 2 times wider than the window
@@ -53,7 +53,7 @@ For example, in the image, the blue layer's order is 0, the yellow is 1 and the 
 import src.sfmlGameEngine as ge
 from sfml import sf
 
-class Game(ge.GameEngine):
+class Game(ge.App):
     def __init__(self):
         super().__init__(title="My SFML Project", w_width=800, w_height=450, fps=60)
         # let's create a scene 2 times wider than the window
@@ -100,7 +100,7 @@ By default, 3 cameras are already created:
 2. `self.ui_camera = Camera( "default", 1, Rect((0, 0), (v_width, v_height)), Rect((0, 0), (1, 1)) )`
 3. `self.minimap = Camera( "minimap", 2, Rect((0, 0), (3*v_width, 3*v_height)), Rect((0.8, 0), (0.2, 0.2)) )`
 
-Where `v_width` and `v_height` are the parameters you can pass to `ge.GameEngine.__init__()`
+Where `v_width` and `v_height` are the parameters you can pass to `ge.App.__init__()`
 
 To tell the camera to look at a specific scene : `self.game_camera.scene = self.myscene`
 
@@ -109,7 +109,7 @@ Let's go back at our example and add a Camera :
 import src.sfmlGameEngine as ge
 from sfml import sf
 
-class Game(ge.GameEngine):
+class Game(ge.App):
     def __init__(self):
         super().__init__(title="My SFML Project", w_width=800, w_height=450, fps=60)
         # let's create a scene 2 times wider than the window

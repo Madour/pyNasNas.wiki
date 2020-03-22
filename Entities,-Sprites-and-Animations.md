@@ -122,7 +122,7 @@ Here is the full code:
 import src.sfmlGameEngine as ge
 from sfml import sf
 
-class Game(ge.GameEngine):
+class Game(ge.App):
     def __init__(self):
         super().__init__(title="My SFML Project", w_width=800, w_height=450,
                         v_width=250, v_height=140.6, fps=60)
