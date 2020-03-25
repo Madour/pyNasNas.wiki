@@ -8,7 +8,7 @@ multiple __Drawables__ (or Entities).
 In reverse : __Drawables__ (or Entities) are drawn on a __Layer__ and __Layers__ are drawn 
 on the __Scene__.
 
-To be able to see the scene, you need to tell the __Camera__ to look at that Scene.
+To be able to see the scene, you have to tell the __Camera__ to look at that Scene.
 
 Here is an image that explains how it is organized:
 [[img/scene_layers_camera.png]]
