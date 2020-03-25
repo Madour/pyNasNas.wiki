@@ -139,7 +139,6 @@ see how it affects the view.
 Now, let's move the camera around, add this method to your Game class:
 ```python
     def update(self):
-        super().update()
         if ns.Keyboard.is_key_pressed(ns.Keyboard.RIGHT):
             self.mycamera.move(1, 0)
         if ns.Keyboard.is_key_pressed(ns.Keyboard.LEFT):

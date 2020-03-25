@@ -70,9 +70,6 @@ The `update()` method is called every frame. In this method, you write most of y
 For now, we don't have any sprites, but we can still use it, add the following code to your `Game` class :
 ```python
     def update(self):
-        # never forget to call parent's update() !!
-        super().update()
-
         # this will be printed every frame
         print("Updating game !")
 ```
@@ -81,7 +78,7 @@ For now, we don't have any sprites, but we can still use it, add the following c
 
 The `render()` method is called every frame, immediately after `update()`. It automatically draws your game scenes on the window.
 
-__You are not supposed to override or overload it !__
+__You are not supposed to override or call it !__
 
  <br>
  

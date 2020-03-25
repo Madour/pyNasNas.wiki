@@ -63,7 +63,7 @@ adventurer_spr = ns.Sprite(
     }
 )
 ```
-_Note: every Sprite __must__ have a "idle" animation, it is the default state when the entity
+_Note: every Sprite __must__ have a "idle" animation, it is the default anim_state when the entity
 is created_
 
 Now, you need to describe the two animations.<br>
@@ -174,11 +174,10 @@ class Game(ns.App):
                 self.window.close()
 
     def update(self):
-        super().update()
         if ns.Keyboard.is_key_pressed(ns.Keyboard.SPACE):
-            self.player.state = "run"
+            self.player.anim_state = "run"
         else:
-            self.player.state = "idle"
+            self.player.anim_state = "idle"
         # dt is the delta time, Entities need dt to update
         self.player.update(self.dt)
 ```

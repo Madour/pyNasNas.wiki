@@ -44,7 +44,7 @@ YourProject
         |_ NasNas
     main.py
 ```
-Then you can, import the engine with:
+Then you can, import the framework with:
  ```python 
 import src.NasNas as ns
 ```
