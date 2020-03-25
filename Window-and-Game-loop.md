@@ -1,6 +1,6 @@
 ## Window parameters
 
-ge.App.\_\_init\_\_ takes a bunch of arguments :
+`ns.App.__init__` takes a bunch of arguments :
  - title (_str_) : title of your window
  - w_width (_int_) : window width
  - w_height (_int_) : window height
@@ -11,9 +11,9 @@ ge.App.\_\_init\_\_ takes a bunch of arguments :
 Let's go back to `game.py`, and add some parameters to the window : 
 ```python
 # src/game.py
-import src.sfmlGameEngine as ge
+import src.NasNas as ns
 
-class Game(ge.App):
+class Game(ns.App):
     def __init__(self):
         super().__init__(title="My SFML Project", w_width=1200, w_height=675, fps=100)
         # you can change sfml RenderWindow properties (see SFML documentation)
@@ -42,10 +42,10 @@ The event handler lets you interact with any window, keyboard, mouse or joystick
 In your project's `game.py`, let's add this method:
 ```python
 # src/game.py
-import src.sfmlGameEngine as ge
+import src.NasNas as ns
 from sfml import sf
 
-class Game(ge.App):
+class Game(ns.App):
     def __init__(self):
         super().__init__(title="My SFML Project", w_width=1200, w_height=675, fps=100)
         # you can change sfml RenderWindow properties (see SFML documentation)
@@ -55,9 +55,9 @@ class Game(ge.App):
 
     def event_handler(self, event):
         if event == sf.Event.KEY_PRESSED:
-            if event['code'] == ge.Keyboard.ESCAPE:
+            if event['code'] == ns.Keyboard.ESCAPE:
                 self.window.close()
-            elif event['code'] == ge.Keyboard.Q:
+            elif event['code'] == ns.Keyboard.Q:
                 print('Q key pressed')
 ```
 You can run `main.py` and press Q , the message will be printed. Press Escape to close the window.

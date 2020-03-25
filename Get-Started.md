@@ -4,10 +4,10 @@ During this Get Started, we'll create a simple game to understand how to use the
 
 To start, create the following directory and files structure:
 ```
-pySFMLProject
-    |_assets
-    |_src
-        |_sfmlGameEngine
+NasNasProject
+    |_ assets
+    |_ src
+        |_ NasNas
         game.py 
     main.py
 ```
@@ -15,16 +15,16 @@ Where:
  - `assets` folder will contain all your resources (png, fft, ogg ...)
  - `src` folder will contain all your codes
 
-In this Get Started, 'ge' will refer to the pySFMLGameEngine.
+In this Get Started, `ns` will refer to the NasNas game framework.
 ***
 
 Now, let's go ahead and write some code.
-In `game.py`, we will start by creating our Game class that inherits from `ge.App` which is the main class of the framework.
+In `game.py`, we will start by creating our Game class that inherits from `ns.App` which is the main class of the framework.
 ```python
 # src/game.py
-import src.sfmlGameEngine as ge
+import src.NasNas as ns
 
-class Game(ge.App):
+class Game(ns.App):
     def __init__(self):
         # don't forget to call parent's __init__
         super().__init__()
@@ -41,7 +41,7 @@ mygame.run()
 That's it ! Run `main.py`, you should see a black 960x540 pixels window running at 60 fps.
 It is simple isn't it ?
 
-`run()` method is actually defined in `ge.App`. All what it does is starting the game loop.
+`run()` method is actually defined in `ns.App`. All what it does is starting the game loop.
 
  <br>
  

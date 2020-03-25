@@ -34,19 +34,19 @@ To test if pySFML was correctly installed, open a python console and type:
 
 If nothing happens, it means it was correctly installed.
 
-## Install pySFMLGameEngine
+## Install NasNas
 
-Download the repository and copy the src/sfmlGameEngine folder into your project src folder. For example:
+Download the repository and copy the src/NasNas folder into your project src folder. For example:
 ```
 YourProject
     |_ assets
     |_ src
-        |_ sfmlGameEngine
+        |_ NasNas
     main.py
 ```
 Then you can, import the engine with:
  ```python 
-import src.sfmlGameEngine as ge
+import src.NasNas as ns
 ```
 
  <br>

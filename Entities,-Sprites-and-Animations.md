@@ -17,10 +17,10 @@ An Entity is an object with specific properties, it has :
  - a collision box
  - an update() method
 
-All of these are implemented in the class `ge.BaseEntity` which should
+All of these are implemented in the class `ns.BaseEntity` which should
 be inherited by your custom entities.
 
-The game engine also has a basic `ge.PlatformerEntity` class with gravity
+The game engine also has a basic `ns.PlatformerEntity` class with gravity
 and simple collision detection that you can use, other type of entities
 will be added in the future.
 
@@ -28,16 +28,16 @@ Your are also encouraged to write your own entities for your specific needs.
 
 ### Sprites
 
-`ge.Sprite` is a very simple class to describe a spritesheet.<br>
+`ns.Sprite` is a very simple class to describe a spritesheet.<br>
 It has a name, a texture (sf.Texture) and animations (a dictionary of Anim objects).
 
 ### Animations
 
-The class `ge.Anim` is used to describe __one__ animation. Thus, a `ge.Sprite` can have
-multiple `ge.Anim`.
+The class `ns.Anim` is used to describe __one__ animation. Thus, a `ns.Sprite` can have
+multiple `ns.Anim`.
 
 An animations is described by :
- - Animation frames : a list of `ge.Rect` for each keyframe of the animation
+ - Animation frames : a list of `ns.Rect` for each keyframe of the animation
  - Frames duration : A list of int, the time in millisecond of each keyframe
  - Frames origin (optional) : A list of tuples, the origin position of each 
  keyframe (top left corner by default)
@@ -54,12 +54,12 @@ Download the sprite sheet and save it as 'adventurer.png' in the assets folder
 
 First, let's describe the sprite:
 ```python
-adventurer_spr = ge.Sprite(
+adventurer_spr = ns.Sprite(
     name="Adventurer",
-    texture=ge.Res.adventurer,
+    texture=ns.Res.adventurer,
     anims= {
-        "idle": ge.Anim(),
-        "run": ge.Anim()
+        "idle": ns.Anim(),
+        "run": ns.Anim()
     }
 )
 ```
@@ -81,31 +81,31 @@ This way, you can directly read the position and size of the selection.
 
 Now, we can fill the two animations in our code :
 ```python
-adventurer_spr = ge.Sprite(
+adventurer_spr = ns.Sprite(
     name="Adventurer",
-    texture=ge.Res.adventurer,
+    texture=ns.Res.adventurer,
     anims= {
-        "idle": ge.Anim(
+        "idle": ns.Anim(
             # frames rectangles
             [
-                ge.Rect((14, 7), (19, 29)),
-                ge.Rect((66, 6), (17, 30)),
-                ge.Rect((115, 6), (19, 30)),
-                ge.Rect((163, 7), (20, 29))
+                ns.Rect((14, 7), (19, 29)),
+                ns.Rect((66, 6), (17, 30)),
+                ns.Rect((115, 6), (19, 30)),
+                ns.Rect((163, 7), (20, 29))
             ],
             # frames duration
             [ 299, 300, 300, 300],
             # frames origin
             [ (11, 29), (9, 30), (10, 30), (12, 29)],
         ),
-        "run": ge.Anim(
+        "run": ns.Anim(
             [
-                ge.Rect((17, 45), (20, 28)),
-                ge.Rect((66, 46), (20, 27)),
-                ge.Rect((116, 48), (20, 25)),
-                ge.Rect((167, 45), (23, 28)),
-                ge.Rect((216, 46), (20, 27)),
-                ge.Rect((266, 48), (20, 25)),
+                ns.Rect((17, 45), (20, 28)),
+                ns.Rect((66, 46), (20, 27)),
+                ns.Rect((116, 48), (20, 25)),
+                ns.Rect((167, 45), (23, 28)),
+                ns.Rect((216, 46), (20, 27)),
+                ns.Rect((266, 48), (20, 25)),
             ],
             [100, 100, 100, 100, 100, 100],
             [(12, 28), (15, 27), (15, 25), (13, 28), (14, 27), (15, 25)],
@@ -119,49 +119,49 @@ Don't forget to __update()__ your entities ! Otherwise you will no see the anima
 
 Here is the full code:
 ```python
-import src.sfmlGameEngine as ge
+import src.NasNas as ns
 from sfml import sf
 
-class Game(ge.App):
+class Game(ns.App):
     def __init__(self):
         super().__init__(title="My SFML Project", w_width=800, w_height=450,
                         v_width=250, v_height=140.6, fps=60)
-        ge.Res.load()
+        ns.Res.load()
         # creating a sprite
-        adventurer_spr = ge.Sprite(
+        adventurer_spr = ns.Sprite(
             name="Adventurer",
-            texture=ge.Res.adventurer,
+            texture=ns.Res.adventurer,
             anims= {
-                "idle": ge.Anim(
+                "idle": ns.Anim(
                     [
-                        ge.Rect((14, 7), (19, 29)),
-                        ge.Rect((66, 6), (17, 30)),
-                        ge.Rect((115, 6), (19, 30)),
-                        ge.Rect((163, 7), (20, 29))
+                        ns.Rect((14, 7), (19, 29)),
+                        ns.Rect((66, 6), (17, 30)),
+                        ns.Rect((115, 6), (19, 30)),
+                        ns.Rect((163, 7), (20, 29))
                     ],
                     # frames duration
                     [ 299, 300, 300, 300],
                     # frames origin
                     [ (11, 29), (9, 30), (10, 30), (12, 29)],
                 ),
-                "run": ge.Anim(
+                "run": ns.Anim(
                     [
-                        ge.Rect((17, 45), (20, 28)),
-                        ge.Rect((66, 46), (20, 27)),
-                        ge.Rect((116, 48), (20, 25)),
-                        ge.Rect((167, 45), (23, 28)),
-                        ge.Rect((216, 46), (20, 27)),
-                        ge.Rect((266, 48), (20, 25)),
+                        ns.Rect((17, 45), (20, 28)),
+                        ns.Rect((66, 46), (20, 27)),
+                        ns.Rect((116, 48), (20, 25)),
+                        ns.Rect((167, 45), (23, 28)),
+                        ns.Rect((216, 46), (20, 27)),
+                        ns.Rect((266, 48), (20, 25)),
                     ],
                     [100, 100, 100, 100, 100, 100],
                     [(12, 28), (15, 27), (15, 25), (13, 28), (14, 27), (15, 25)],
                 )
             }
         )
-        self.player = ge.entities.BaseEntity(adventurer_spr)
+        self.player = ns.entities.BaseEntity(adventurer_spr)
         self.player.position = (50, 50)
 
-        self.scene.add_layer(ge.Layer("ent", self.player), order=0)
+        self.scene.add_layer(ns.Layer("ent", self.player), order=0)
 
         self.game_camera.scene = self.scene
 
@@ -170,12 +170,12 @@ class Game(ge.App):
 
     def event_handler(self, event):
         if event == sf.Event.KEY_PRESSED:
-            if event['code'] == ge.Keyboard.ESCAPE:
+            if event['code'] == ns.Keyboard.ESCAPE:
                 self.window.close()
 
     def update(self):
         super().update()
-        if ge.Keyboard.is_key_pressed(ge.Keyboard.SPACE):
+        if ns.Keyboard.is_key_pressed(ns.Keyboard.SPACE):
             self.player.state = "run"
         else:
             self.player.state = "idle"

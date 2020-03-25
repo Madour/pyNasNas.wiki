@@ -1,5 +1,6 @@
 [[Home]]
-
+***
+[[Installation]]
 ***
 [[Get Started]]
 * [[Window and Game loop]]
