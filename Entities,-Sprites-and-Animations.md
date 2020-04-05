@@ -1,5 +1,6 @@
 In a game, there are multiple __Entities__ that interract with other __Entities__.<br>
-Each __Entity__ is represented by a __Sprite__. A __Sprite__ can have multiple __Animations__.
+Each __Entity__ is represented by a __Sprite__. A __Sprite__ can have multiple __Animations__ 
+composed of __Animation Frames__.
 
 If we take the example of a platformer game : the player can walk, jump, crouch, die. Those
 are Animations of the player Sprite. The player can also hit monsters, collect coins, etc.<br>
@@ -20,11 +21,11 @@ An Entity is an object with specific properties, it has :
 All of these are implemented in the class `ns.BaseEntity` which should
 be inherited by your custom entities.
 
-The game engine also has a basic `ns.PlatformerEntity` class with gravity
+The framework also provides a basic `ns.PlatformerEntity` class with gravity
 and simple collision detection that you can use, other type of entities
 will be added in the future.
 
-Your are also encouraged to write your own entities for your specific needs.
+Your are encouraged to write your own entities for your specific needs.
 
 ### Sprites
 
@@ -34,18 +35,17 @@ It has a name, a texture (sf.Texture) and animations (a dictionary of Anim objec
 ### Animations
 
 The class `ns.Anim` is used to describe __one__ animation. Thus, a `ns.Sprite` can have
-multiple `ns.Anim`.
+multiple `ns.Anim`.<br>
+In each `ns.Anim`, you can have multiple `ns.AnimFrame` which describe one frame of an
+animation.
 
-An animations is described by :
- - Animation frames : a list of `ns.Rect` for each keyframe of the animation
- - Frames duration : A list of int, the time in millisecond of each keyframe
- - Frames origin (optional) : A list of tuples, the origin position of each 
- keyframe (top left corner by default)
- - loop (optional): equals True by default, set it to False if the animation should stop
- after its last keyframe.
+An animation frame is described by :
+ - A texture rectangle : a `ns.Rect` of the texture
+ - A frame duration : duration of the frame in milliseconds
+ - A frame origin (optional) : the origin the frame (top left corner by default)
  
  
-## Let's code
+## Example by code
 
 For this example, I will use a free sprite : https://rvros.itch.io/animated-pixel-hero.<br>
 Let's focus on idle and run animations:<br>
@@ -69,7 +69,7 @@ is created_
 Now, you need to describe the two animations.<br>
 [[img/adventurer_frames.png]]<br>
 
-Black rectangles are idle animation keyframes, and blue ones are for run animation.
+Black rectangles are idle animation frames, and blue ones are for run animation.
 The red dots are the origin of each frame.<br>
 We need all of these informations to describe an animation.
 
@@ -81,34 +81,30 @@ This way, you can directly read the position and size of the selection.
 
 Now, we can fill the two animations in our code :
 ```python
+import src.NasNas as ns
+
 adventurer_spr = ns.Sprite(
     name="Adventurer",
     texture=ns.Res.adventurer,
     anims= {
         "idle": ns.Anim(
-            # frames rectangles
-            [
-                ns.Rect((14, 7), (19, 29)),
-                ns.Rect((66, 6), (17, 30)),
-                ns.Rect((115, 6), (19, 30)),
-                ns.Rect((163, 7), (20, 29))
+            frames=[
+                ns.AnimFrame(ns.Rect((14, 7), (19, 29)), 300, (11, 29)),
+                ns.AnimFrame(ns.Rect((66, 6), (17, 30)), 300, (9, 30)),
+                ns.AnimFrame(ns.Rect((115, 6), (19, 30)), 300, (10, 30)),
+                ns.AnimFrame(ns.Rect((163, 7), (20, 29)), 300, (12, 29))
             ],
-            # frames duration
-            [ 299, 300, 300, 300],
-            # frames origin
-            [ (11, 29), (9, 30), (10, 30), (12, 29)],
+            loop=True   # loop is True by default
         ),
         "run": ns.Anim(
             [
-                ns.Rect((17, 45), (20, 28)),
-                ns.Rect((66, 46), (20, 27)),
-                ns.Rect((116, 48), (20, 25)),
-                ns.Rect((167, 45), (23, 28)),
-                ns.Rect((216, 46), (20, 27)),
-                ns.Rect((266, 48), (20, 25)),
+                ns.AnimFrame(ns.Rect((17, 45), (20, 28)), 100, (12, 28)),
+                ns.AnimFrame(ns.Rect((66, 46), (20, 27)), 100, (15, 27)),
+                ns.AnimFrame(ns.Rect((116, 48), (20, 25)), 100, (15, 25)),
+                ns.AnimFrame(ns.Rect((167, 45), (23, 28)), 100, (13, 28)),
+                ns.AnimFrame(ns.Rect((216, 46), (20, 27)), 100, (14, 27)),
+                ns.AnimFrame(ns.Rect((266, 48), (20, 25)), 100, (15, 25)),
             ],
-            [100, 100, 100, 100, 100, 100],
-            [(12, 28), (15, 27), (15, 25), (13, 28), (14, 27), (15, 25)],
         )
     }
 )
@@ -133,28 +129,23 @@ class Game(ns.App):
             texture=ns.Res.adventurer,
             anims= {
                 "idle": ns.Anim(
-                    [
-                        ns.Rect((14, 7), (19, 29)),
-                        ns.Rect((66, 6), (17, 30)),
-                        ns.Rect((115, 6), (19, 30)),
-                        ns.Rect((163, 7), (20, 29))
+                    frames=[
+                        ns.AnimFrame(ns.Rect((14, 7), (19, 29)), 300, (11, 29)),
+                        ns.AnimFrame(ns.Rect((66, 6), (17, 30)), 300, (9, 30)),
+                        ns.AnimFrame(ns.Rect((115, 6), (19, 30)), 300, (10, 30)),
+                        ns.AnimFrame(ns.Rect((163, 7), (20, 29)), 300, (12, 29))
                     ],
-                    # frames duration
-                    [ 299, 300, 300, 300],
-                    # frames origin
-                    [ (11, 29), (9, 30), (10, 30), (12, 29)],
+                    loop=True   # loop is True by default
                 ),
                 "run": ns.Anim(
                     [
-                        ns.Rect((17, 45), (20, 28)),
-                        ns.Rect((66, 46), (20, 27)),
-                        ns.Rect((116, 48), (20, 25)),
-                        ns.Rect((167, 45), (23, 28)),
-                        ns.Rect((216, 46), (20, 27)),
-                        ns.Rect((266, 48), (20, 25)),
+                        ns.AnimFrame(ns.Rect((17, 45), (20, 28)), 100, (12, 28)),
+                        ns.AnimFrame(ns.Rect((66, 46), (20, 27)), 100, (15, 27)),
+                        ns.AnimFrame(ns.Rect((116, 48), (20, 25)), 100, (15, 25)),
+                        ns.AnimFrame(ns.Rect((167, 45), (23, 28)), 100, (13, 28)),
+                        ns.AnimFrame(ns.Rect((216, 46), (20, 27)), 100, (14, 27)),
+                        ns.AnimFrame(ns.Rect((266, 48), (20, 25)), 100, (15, 25)),
                     ],
-                    [100, 100, 100, 100, 100, 100],
-                    [(12, 28), (15, 27), (15, 25), (13, 28), (14, 27), (15, 25)],
                 )
             }
         )
@@ -166,7 +157,6 @@ class Game(ns.App):
         self.game_camera.scene = self.scene
 
         self.debug = False
-
 
     def event_handler(self, event):
         if event == sf.Event.KEY_PRESSED:
