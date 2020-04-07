@@ -95,10 +95,8 @@ Viewport position and size is in percentage of the game window :
  - A viewport of ((0, 0), (1, 1)) will take the whole window
  - A viewport of ((0.5, 0), (0.5, 0.5)) will take the top right corner of the window.
 
-By default, 3 cameras are already created:
-1. `self.game_camera = Camera( "game", 0, Rect((0, 0), (v_width, v_height)), Rect((0, 0), (1, 1)) )`
-2. `self.ui_camera = Camera( "default", 1, Rect((0, 0), (v_width, v_height)), Rect((0, 0), (1, 1)) )`
-3. `self.minimap = Camera( "minimap", 2, Rect((0, 0), (3*v_width, 3*v_height)), Rect((0.8, 0), (0.2, 0.2)) )`
+By default one camera is already created:
+`self.game_camera = Camera( "game", 0, Rect((0, 0), (v_width, v_height)), Rect((0, 0), (1, 1)) )`
 
 Where `v_width` and `v_height` are the parameters you can pass to `ns.App.__init__()`
 
