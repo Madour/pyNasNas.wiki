@@ -111,7 +111,7 @@ adventurer_spr = ns.Sprite(
 ```
 
 Finally, let's create an Entity with this sprite and add it to the scene.<br>
-Don't forget to __update()__ your entities ! Otherwise you will no see the animation.
+Don't forget to __update()__ your entities ! Otherwise you will not see the animation.
 
 Here is the full code:
 ```python
