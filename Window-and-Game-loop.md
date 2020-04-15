@@ -11,7 +11,7 @@
 Let's go back to `game.py`, and add some parameters to the window : 
 ```python
 # src/game.py
-import src.NasNas as ns
+import NasNas as ns
 
 class Game(ns.App):
     def __init__(self):
@@ -42,7 +42,7 @@ The event handler lets you interact with any window, keyboard, mouse or joystick
 In your project's `game.py`, let's add this method:
 ```python
 # src/game.py
-import src.NasNas as ns
+import NasNas as ns
 from sfml import sf
 
 class Game(ns.App):

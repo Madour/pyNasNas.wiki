@@ -25,7 +25,7 @@ for example.
 
 Scene should be created in the `__init__` of Game :
 ```python
-import src.NasNas as ns
+import NasNas as ns
 
 class Game(ns.App):
     def __init__(self):
@@ -50,7 +50,7 @@ are adding. The order determines which Layer will be drawn first.
 For example, in the image, the blue layer's order is 0, the yellow is 1 and the red is 2.
 
 ```python
-import src.NasNas as ns
+import NasNas as ns
 from sfml import sf
 
 class Game(ns.App):
@@ -104,7 +104,7 @@ To tell the camera to look at a specific scene : `self.game_camera.scene = self.
 
 Let's go back at our example and add a Camera :
 ```python
-import src.NasNas as ns
+import NasNas as ns
 from sfml import sf
 
 class Game(ns.App):

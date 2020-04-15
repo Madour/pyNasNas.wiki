@@ -81,7 +81,7 @@ This way, you can directly read the position and size of the selection.
 
 Now, we can fill the two animations in our code :
 ```python
-import src.NasNas as ns
+import NasNas as ns
 
 adventurer_spr = ns.Sprite(
     name="Adventurer",
@@ -115,7 +115,7 @@ Don't forget to __update()__ your entities ! Otherwise you will not see the anim
 
 Here is the full code:
 ```python
-import src.NasNas as ns
+import NasNas as ns
 from sfml import sf
 
 class Game(ns.App):
@@ -149,7 +149,7 @@ class Game(ns.App):
                 )
             }
         )
-        self.player = ns.entities.BaseEntity(adventurer_spr)
+        self.player = ns.BaseEntity(adventurer_spr)
         self.player.position = (50, 50)
 
         self.scene.add_layer(ns.Layer("ent", self.player), order=0)

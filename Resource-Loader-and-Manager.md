@@ -41,7 +41,7 @@ You can also iterate over Res or any of its shortcuts above. They behave like a 
 
 For example : 
 ```python
-import src.NasNas as ns
+import NasNas as ns
 ns.Res.load()
 
 # printing names of files and folders found at the root of 'assets'

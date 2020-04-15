@@ -36,18 +36,7 @@ If nothing happens, it means it was correctly installed.
 
 ## Install NasNas
 
-Download the repository and copy the src/NasNas folder into your project src folder. For example:
-```
-YourProject
-    |_ assets
-    |_ src
-        |_ NasNas
-    main.py
-```
-Then you can, import the framework with:
- ```python 
-import src.NasNas as ns
-```
+`python3 -m pip install NasNas`
 
  <br>
  

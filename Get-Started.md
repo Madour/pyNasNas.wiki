@@ -7,7 +7,6 @@ To start, create the following directory and files structure:
 NasNasProject
     |_ assets
     |_ src
-        |_ NasNas
         game.py 
     main.py
 ```
