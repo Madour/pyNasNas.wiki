@@ -21,7 +21,7 @@ Now, let's go ahead and write some code.
 In `game.py`, we will start by creating our Game class that inherits from `ns.App` which is the main class of the framework.
 ```python
 # src/game.py
-import src.NasNas as ns
+import NasNas as ns
 
 class Game(ns.App):
     def __init__(self):
